@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Orders</h1>
+
+{% if orders %}
+    <div class="cart-container">
+        {% for order in orders %}
+            <div class="cart-item order-card">
+                <h3>Order #{{ order.order_id }}</h3>
+
+                <p><strong>Status:</strong> {{ order.status }}</p>
+
+                {% if is_admin %}
+                    <p><strong>Buyer Email:</strong> {{ order.buyer_email }}</p>
+                {% endif %}
+
+                <p><strong>Refund Phone:</strong> {{ order.refund_phone }}</p>
+
+                <p><strong>InstaPay Number:</strong> {{ order.instapay_target }}</p>
+
+                <p><strong>Total:</strong> {{ order.total_amount }}</p>
+
+                <ul>
+                    {% for item in order.items %}
+                        <li>{{ item.product_name }} x {{ item.quantity }} ({{ item.unit_price }} each)</li>
+                    {% endfor %}
+                </ul>
+
+                {% if is_admin %}
+                    <form action="/orders/{{ order.order_id }}/status" method="POST">
+                        <label>Change Status</label>
+                        <select name="status">
+                            {% for st in statuses %}
+                                <option value="{{ st }}" {% if order.status == st %}selected{% endif %}>{{ st }}</option>
+                            {% endfor %}
+                        </select>
+
+                        <button type="submit">Update Status</button>
+                    </form>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p>No orders found.</p>
+{% endif %}
+
+{% endblock %}

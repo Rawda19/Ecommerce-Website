@@ -32,14 +32,16 @@
 
                 <button type="submit">Update</button>
 
+            </form>
+
             <form
-    action="/cart/remove/{{ item.item_id }}"
-    method="POST"
-    onsubmit="return confirmRemove()">
+                action="/cart/remove/{{ item.item_id }}"
+                method="POST"
+                onsubmit="return confirmRemove()">
 
-    <button type="submit">Remove</button>
+                <button type="submit">Remove</button>
 
-</form>
+            </form>
 
         </div>
 
@@ -48,6 +50,8 @@
     </div>
 
     <h2>Total: {{ total }}</h2>
+
+    <a href="/checkout" class="btn-link">Proceed to Checkout</a>
 
 {% else %}
 

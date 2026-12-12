@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Store</h1>
+
+{% if is_admin %}
+    <div class="form-container store-admin-form">
+        <h2>Add New Item</h2>
+
+        <form action="/store/add" method="POST">
+            <label>Name</label>
+            <input type="text" name="name" required>
+
+            <label>Picture URL / Path</label>
+            <input type="text" name="image" required>
+
+            <label>Description</label>
+            <textarea name="description" rows="3" required></textarea>
+
+            <label>Price</label>
+            <input type="number" step="0.01" min="0" name="price" required>
+
+            <button type="submit">Add Item</button>
+        </form>
+    </div>
+{% endif %}
+
+{% if products %}
+    <div class="cart-container">
+        {% for product in products %}
+            <div class="cart-item product-card">
+                <img src="{{ product.image }}" alt="{{ product.name }}" class="product-image">
+
+                <h3>{{ product.name }}</h3>
+
+                <p>{{ product.description }}</p>
+
+                <p><strong>Price:</strong> {{ product.price }}</p>
+
+                <form action="/cart/add/{{ product.product_id }}" method="POST">
+                    <button type="submit">Add to Cart</button>
+                </form>
+
+                {% if is_admin %}
+                    <form action="/store/delete/{{ product.product_id }}" method="POST">
+                        <button type="submit">Remove Item</button>
+                    </form>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p>No items in the store yet.</p>
+{% endif %}
+
+{% endblock %}
