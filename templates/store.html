@@ -4,6 +4,32 @@
 
 <h1>Store</h1>
 
+<div class="form-container filter-bar">
+    <form action="/store" method="GET">
+        <label>Category</label>
+        <select name="category_id">
+            <option value="">All Categories</option>
+            {% for cat in categories %}
+                <option value="{{ cat.category_id }}" {% if selected_category == cat.category_id %}selected{% endif %}>
+                    {{ cat.name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label>Gender</label>
+        <select name="gender">
+            <option value="">All</option>
+            {% for g in genders %}
+                <option value="{{ g }}" {% if selected_gender == g %}selected{% endif %}>
+                    {{ g }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Filter</button>
+    </form>
+</div>
+
 {% if is_admin %}
     <div class="form-container store-admin-form">
         <h2>Add New Item</h2>
@@ -21,6 +47,33 @@
             <label>Price</label>
             <input type="number" step="0.01" min="0" name="price" required>
 
+            <label>Category</label>
+            <select name="category_id">
+                <option value="">-- Select Category --</option>
+                {% for cat in categories %}
+                    <option value="{{ cat.category_id }}">{{ cat.name }}</option>
+                {% endfor %}
+            </select>
+
+            <label>Material</label>
+            <input type="text" name="material" value="Cotton" placeholder="e.g. Cotton, Denim">
+
+            <label>Gender</label>
+            <select name="gender">
+                {% for g in genders %}
+                    <option value="{{ g }}" {% if g == 'Men' %}selected{% endif %}>{{ g }}</option>
+                {% endfor %}
+            </select>
+
+            <label>Initial Size (Optional)</label>
+            <input type="text" name="size" placeholder="e.g. S, M, L, XL">
+
+            <label>Initial Color (Optional)</label>
+            <input type="text" name="color" placeholder="e.g. Black, White">
+
+            <label>Stock Quantity (Optional)</label>
+            <input type="number" min="0" name="stock_quantity" value="0">
+
             <button type="submit">Add Item</button>
         </form>
     </div>
@@ -36,9 +89,41 @@
 
                 <p>{{ product.description }}</p>
 
+                {% if product.category_name %}
+                    <p><strong>Category:</strong> {{ product.category_name }}</p>
+                {% endif %}
+
+                {% if product.material %}
+                    <p><strong>Material:</strong> {{ product.material }}</p>
+                {% endif %}
+
+                {% if product.gender %}
+                    <p><strong>Gender:</strong> {{ product.gender }}</p>
+                {% endif %}
+
                 <p><strong>Price:</strong> {{ product.price }}</p>
 
                 <form action="/cart/add/{{ product.product_id }}" method="POST">
+                    {% if product.variants %}
+                        <label>Size</label>
+                        <select name="size" required>
+                            {% for v in product.variants %}
+                                <option value="{{ v.size }}" {% if v.stock_quantity == 0 %}disabled{% endif %}>
+                                    {{ v.size }}{% if v.stock_quantity == 0 %} (Out of stock){% endif %}
+                                </option>
+                            {% endfor %}
+                        </select>
+
+                        <label>Color</label>
+                        <select name="color" required>
+                            {% for v in product.variants %}
+                                <option value="{{ v.color }}" {% if v.stock_quantity == 0 %}disabled{% endif %}>
+                                    {{ v.color }} (Stock: {{ v.stock_quantity }})
+                                </option>
+                            {% endfor %}
+                        </select>
+                    {% endif %}
+
                     <button type="submit">Add to Cart</button>
                 </form>
 

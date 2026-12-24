@@ -9,7 +9,13 @@
 
     <ul>
         {% for item in items %}
-            <li>{{ item.name }} x {{ item.quantity }} — {{ item.subtotal }}</li>
+            <li>
+                {{ item.name }}
+                {% if item.size or item.color %}
+                    ({% if item.size %}{{ item.size }}{% endif %}{% if item.size and item.color %}, {% endif %}{% if item.color %}{{ item.color }}{% endif %})
+                {% endif %}
+                x {{ item.quantity }} — {{ item.subtotal }}
+            </li>
         {% endfor %}
     </ul>
 

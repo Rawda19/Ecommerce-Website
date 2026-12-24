@@ -24,7 +24,13 @@
 
                 <ul>
                     {% for item in order.items %}
-                        <li>{{ item.product_name }} x {{ item.quantity }} ({{ item.unit_price }} each)</li>
+                        <li>
+                            {{ item.product_name }}
+                            {% if item.size or item.color %}
+                                ({% if item.size %}{{ item.size }}{% endif %}{% if item.size and item.color %}, {% endif %}{% if item.color %}{{ item.color }}{% endif %})
+                            {% endif %}
+                            x {{ item.quantity }} ({{ item.unit_price }} each)
+                        </li>
                     {% endfor %}
                 </ul>
 

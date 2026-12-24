@@ -9,7 +9,7 @@ load_dotenv()
 
 app = Flask(__name__)
 
-app.secret_key = os.getenv("SECRET_KEY")
+app.secret_key = os.getenv("SECRET_KEY") or "dev-fallback-secret-change-in-prod"
 
 app.register_blueprint(auth_bp)
 app.register_blueprint(cart_bp)
@@ -22,4 +22,5 @@ def home():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    debug_mode = os.getenv("FLASK_DEBUG", "False").lower() == "true"
+    app.run(debug=debug_mode)
